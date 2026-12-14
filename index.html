@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Surprise for Christabel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+
+  <section id="ready" class="screen active">
+    <div class="emoji">🤔</div>
+    <h1>Are You Ready?</h1>
+    <p>Are you ready for your birthday surprise, Christabel?</p>
+    <div class="row">
+      <button class="btn" data-go="balloons">💖 Yes!</button>
+      <button class="btn ghost" id="noBtn">🙈 No</button>
+    </div>
+  </section>
+
+  <section id="balloons" class="screen">
+    <h2>Pop The Balloons! 🎈</h2>
+    <p>Tap each floating balloon to reveal hidden messages for Christabel.</p>
+    <div id="sky"></div>
+    <button class="btn hidden" id="balloonsNext" data-go="wheel">Next 🎡</button>
+  </section>
+
+  <section id="wheel" class="screen">
+    <h2>Lucky Birthday Wheel 🍪</h2>
+    <p>Spin to reveal a birthday blessing reserved for Christabel!</p>
+    <div class="wheel-wrap"><div class="pointer"></div><div id="wheelDisc"></div></div>
+    <button class="btn" id="spinBtn">Spin Wheel ✨</button>
+    <button class="btn hidden" id="wheelNext" data-go="letter">Read Your Letter 💌</button>
+  </section>
+
+  <section id="letter" class="screen">
+    <h2>💗 A Special Letter 🤎</h2>
+    <div class="paper">
+      <p><b>Dear Christabel,</b></p>
+      <p>Today is your special day, and I wanted you to know how much you mean to me.</p>
+      <p>You have a way of making ordinary days feel brighter. Your laugh, your kindness and the way you care about people make you impossible to forget.</p>
+      <p>May this year bring you endless happiness, success, love and every little thing that makes you smile. You deserve all of it and more.</p>
+      <p>I'm really glad you're in my life, probably more than I ever say out loud.</p>
+      <p>✨ Happy Birthday! ✨</p>
+      <p class="sign">With lots of love ❤️</p>
+    </div>
+    <button class="btn" data-go="cert">View Certificate 🏆</button>
+  </section>
+
+  <section id="cert" class="screen">
+    <h2>Official Recognition 📜</h2>
+    <div class="certificate" id="certBox">
+      <div class="cert-title">💖 Certificate of Being Adored 💖</div>
+      <small>This certificate is proudly presented to</small>
+      <div class="cert-name">❤️ Christabel ❤️</div>
+      <p>For having the kindest heart and the most beautiful smile, and for making someone's days brighter just by being you. You are adored more than you know.</p>
+      <div class="seal">💗</div>
+      <small>Presented with Love ❤️</small>
+    </div>
+    <div class="row">
+      <button class="btn small ghost" id="dlBtn">📥 Download</button>
+      <button class="btn small ghost" id="shareBtn">📤 Share</button>
+    </div>
+    <button class="btn" data-go="cake">Make A Wish 🎂</button>
+  </section>
+
+  <section id="cake" class="screen">
+    <h2>Make A Wish! 🕯️</h2>
+    <p>Blow out the candles, Christabel!</p>
+    <div class="cake">
+      <div class="candles"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="layer top"></div>
+      <div class="layer bottom"></div>
+    </div>
+    <button class="btn" id="blowBtn">🎂 Blow The Candles</button>
+  </section>
+
+  <section id="final" class="screen">
+    <div class="emoji">🥳👑✨</div>
+    <h1>🎉 Happy Birthday<br>Christabel! 🎉</h1>
+    <p>May your day be filled with endless magic, love and sweet moments!</p>
+    <button class="btn" id="replayBtn">✨ Replay Surprise</button>
+  </section>
+
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="emoji" id="mEmoji"></div>
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <button class="btn" id="mClose">Awesome! ✨</button>
+  </div>
+</div>
+<div id="confetti"></div>
+<script src="script.js"></script>
+</body>
+</html>
