@@ -1,7 +1,7 @@
 (() => {
 const EMAIL = 'cliffordbuschall16@gmail.com';
 const PHOTOS = ['pic/1.jpg', 'pic/2.jpg', 'pic/3.jpg', 'pic/4.jpg'];
-const NOTICE = '💌 Your words and voice will go to the one who made this for you.';
+const NOTICE = 'Your written wish and recording will be emailed to your secret admirer 💌';
 const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const q = s => document.querySelector(s);
 
