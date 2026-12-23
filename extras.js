@@ -1,6 +1,7 @@
 (() => {
 const EMAIL = 'cliffordbuschall16@gmail.com';
 const PHOTOS = ['pic/1.jpg', 'pic/2.jpg', 'pic/3.jpg', 'pic/4.jpg'];
+const NOTICE = '💌 Your words and voice will go to the one who made this for you.';
 const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const q = s => document.querySelector(s);
 
@@ -34,7 +35,7 @@ const box = el(`<div style="width:100%;display:flex;flex-direction:column;gap:10
 <textarea id="wishText" maxlength="1000" placeholder="Write your wish here" aria-label="Your wish"></textarea>
 <button type="button" class="btn small ghost" id="recBtn">🎙️ Record my wish</button>
 <audio id="wishAudio" controls class="hidden"></audio>
-<small id="wishNote" role="status">💌 Your words and voice will go to the one who made this for you.</small></div>`);
+<small id="wishNote" role="status">${NOTICE}</small></div>`);
 btn.before(box);
 
 let recorder = null, clip = null, timer;
@@ -100,6 +101,6 @@ q('#replayBtn').addEventListener('click', () => {
   clip = null; q('#wishText').value = '';
   q('#wishAudio').classList.add('hidden');
   q('#recBtn').textContent = '🎙️ Record my wish';
-  note('💌 Your words and voice will go to the one who made this for you.');
+  note(NOTICE);
 });
 })();
