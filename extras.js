@@ -1,7 +1,7 @@
 (() => {
 const EMAIL = 'cliffordbuschall16@gmail.com';
 const PHOTOS = ['pic/1.jpg', 'pic/2.jpg', 'pic/3.jpg', 'pic/4.jpg'];
-const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const q = s => document.querySelector(s);
 
 document.head.appendChild(el(`<style>
@@ -11,13 +11,15 @@ document.head.appendChild(el(`<style>
 #wishAudio{width:100%}
 </style>`));
 
-/* photos: a new screen between the balloons and the wheel */
+/* photos and muted video */
 const gallery = el(`<section id="photos" class="screen"><h2>Look at you 📸</h2><div class="gallery"></div><button class="btn">Next 🎡</button></section>`);
 PHOTOS.forEach(src => {
   const img = new Image(); img.alt = 'Christabel'; img.onerror = () => img.remove(); img.src = src;
   gallery.querySelector('.gallery').appendChild(img);
 });
-const video = el('<video src="pic/video.mp4" controls playsinline preload="metadata" style="width:100%;max-height:380px;border-radius:12px"></video>');
+const video = el('<video src="pic/video.mp4" controls muted playsinline preload="metadata" style="width:100%;max-height:380px;border-radius:12px"></video>');
+video.muted = true;
+video.onvolumechange = () => { if (!video.muted) video.muted = true; };
 gallery.querySelector('.gallery').after(video);
 gallery.querySelector('button').onclick = () => { video.pause(); go('wheel'); };
 q('.card').appendChild(gallery);
@@ -26,7 +28,7 @@ q('#balloonsNext').textContent = 'Next 📸';
 
 /* wish: write it, say it, or both */
 const oldBtn = q('#blowBtn'), btn = oldBtn.cloneNode(true);
-oldBtn.replaceWith(btn); // drops the old click handler
+oldBtn.replaceWith(btn);
 btn.textContent = '🎂 Blow the candles and send my wish';
 const box = el(`<div style="width:100%;display:flex;flex-direction:column;gap:10px;align-items:center">
 <textarea id="wishText" maxlength="1000" placeholder="Write your wish here" aria-label="Your wish"></textarea>
