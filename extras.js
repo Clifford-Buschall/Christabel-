@@ -309,5 +309,6 @@ q('#replayBtn').addEventListener('click', () => {
   clip = null; q('#wishText').value = '';
   q('#wishAudio').classList.add('hidden');
   q('#recBtn').textContent = '🎙️ Record my wish';
+  ('Your written wish and recording will be emailed to Clifford.');note
 });
 })();
